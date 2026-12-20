@@ -59,46 +59,9 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Portfolio modal
-  const modal = document.getElementById("projectModal");
-  const modalBackdrop = document.getElementById("modalBackdrop");
-  const modalClose = document.getElementById("modalClose");
-  const modalImage = document.getElementById("modalImage");
-  const modalLocation = document.getElementById("modalLocation");
-  const modalTitle = document.getElementById("modalTitle");
-  const modalScope = document.getElementById("modalScope");
-  const modalMaterials = document.getElementById("modalMaterials");
-
-  const openModal = (card) => {
-    if (!modal) return;
-    modalImage.src = card.dataset.image || "";
-    modalImage.alt = card.dataset.title || "";
-    modalLocation.textContent = card.dataset.location || "";
-    modalTitle.textContent = card.dataset.title || "";
-    modalScope.textContent = card.dataset.scope || "";
-    modalMaterials.textContent = card.dataset.materials || "";
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-  };
-
-  const closeModal = () => {
-    if (!modal) return;
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  };
-
-  document.querySelectorAll(".project-card").forEach((card) => {
-    card.querySelector(".project-trigger")?.addEventListener("click", () => openModal(card));
-  });
-
-  modalBackdrop?.addEventListener("click", closeModal);
-  modalClose?.addEventListener("click", closeModal);
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (modal?.classList.contains("is-open")) closeModal();
-      if (mobileDrawer?.classList.contains("is-open")) setMenuOpen(false);
+    if (e.key === "Escape" && mobileDrawer?.classList.contains("is-open")) {
+      setMenuOpen(false);
     }
   });
 
