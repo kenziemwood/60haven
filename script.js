@@ -65,39 +65,69 @@
     }
   });
 
-  // Inquiry form — opens pre-filled email to kenzie@60haven.com with clean inline confirmation
+  // Inquiry form — submits directly via FormSubmit to kenzie@60haven.org
   const form = document.getElementById("inquireForm");
   const status = document.getElementById("formStatus");
+  const submitBtn = form?.querySelector('button[type="submit"]');
 
-  form?.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const location = document.getElementById("location").value.trim();
     const inquiryType = document.getElementById("inquiryType").value;
     const message = document.getElementById("message").value.trim();
+    const honey = form.querySelector('input[name="_honey"]')?.value || "";
+
+    if (honey) return;
 
     if (!name || !email || !message) {
       status.textContent = "Please complete your name, email, and project details.";
       return;
     }
 
-    const subject = encodeURIComponent(`60 Haven Inquiry — ${inquiryType} (${name})`);
-    const bodyLines = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      location ? `Project Location: ${location}` : null,
-      `Inquiry Type: ${inquiryType}`,
-      "",
-      "Project Details:",
-      message
-    ].filter((line) => line !== null);
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+    }
+    status.textContent = "";
 
-    const mailtoHref = `mailto:kenzie@60haven.com?subject=${subject}&body=${encodeURIComponent(
-      bodyLines.join("\n")
-    )}`;
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/kenzie@60haven.org", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          location: location || "Not specified",
+          inquiry_type: inquiryType,
+          message,
+          _subject: `60 Haven Inquiry — ${inquiryType} (${name})`,
+          _replyto: email,
+          _template: "table"
+        })
+      });
 
-    status.innerHTML = `Thank you, ${name.replace(/[<>&"]/g, "")}. Your email client should open a prepared note to <a href="${mailtoHref}">kenzie@60haven.com</a>. If it does not open automatically, click the email link to send.`;
-    window.location.href = mailtoHref;
+      if (!response.ok) {
+        throw new Error("Submission failed");
+      }
+
+      form.reset();
+      status.textContent = `Thank you, ${name}. Your inquiry has been received—Kenzie will be in touch shortly.`;
+    } catch {
+      const fallbackSubject = encodeURIComponent(`60 Haven Inquiry — ${inquiryType} (${name})`);
+      const fallbackBody = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nLocation: ${location || "Not specified"}\nInquiry Type: ${inquiryType}\n\n${message}`
+      );
+      status.innerHTML = `We couldn't submit automatically right now. Please send your note directly to <a href="mailto:kenzie@60haven.com?subject=${fallbackSubject}&body=${fallbackBody}">kenzie@60haven.com</a>.`;
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Inquiry";
+      }
+    }
   });
 })();
