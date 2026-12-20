@@ -630,12 +630,14 @@ textarea {
 .studio-image {
   background-color: #ddd6cb;
   overflow: hidden;
+  max-width: 440px;
 }
 
 .studio-image img {
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: center 20%;
 }
 
 .studio-content .section-title {
