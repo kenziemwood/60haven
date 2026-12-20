@@ -65,7 +65,7 @@
     }
   });
 
-  // Inquiry form — submits directly via FormSubmit to kenzie@60haven.org
+  // Inquiry form — submits directly via FormSubmit to kenzie@60haven.com
   const form = document.getElementById("inquireForm");
   const status = document.getElementById("formStatus");
   const submitBtn = form?.querySelector('button[type="submit"]');
@@ -93,7 +93,7 @@
     status.textContent = "";
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/kenzie@60haven.org", {
+      const response = await fetch("https://formsubmit.co/ajax/kenzie@60haven.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
