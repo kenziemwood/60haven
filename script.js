@@ -65,7 +65,7 @@
     }
   });
 
-  // Inquiry form — submits directly via FormSubmit to kenzie@60haven.com
+  // Inquiry form — submits directly via Formspree to kenzie@60haven.com
   const form = document.getElementById("inquireForm");
   const status = document.getElementById("formStatus");
   const submitBtn = form?.querySelector('button[type="submit"]');
@@ -77,9 +77,9 @@
     const location = document.getElementById("location").value.trim();
     const inquiryType = document.getElementById("inquiryType").value;
     const message = document.getElementById("message").value.trim();
-    const honey = form.querySelector('input[name="_honey"]')?.value || "";
+    const gotcha = form.querySelector('input[name="_gotcha"]')?.value || "";
 
-    if (honey) return;
+    if (gotcha) return;
 
     if (!name || !email || !message) {
       status.textContent = "Please complete your name, email, and project details.";
@@ -93,7 +93,7 @@
     status.textContent = "";
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/kenzie@60haven.com", {
+      const response = await fetch("https://formspree.io/f/xgaynyyz", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -106,8 +106,7 @@
           inquiry_type: inquiryType,
           message,
           _subject: `60 Haven Inquiry — ${inquiryType} (${name})`,
-          _replyto: email,
-          _template: "table"
+          _replyto: email
         })
       });
 
